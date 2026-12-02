@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noor Glass Art - Architectural glass, aluminium, facade, structural glazing, ACP cladding and installation solutions in Kolkata, West Bengal.">
+  <meta name="theme-color" content="#101820">
+  <title>Noor Glass Art | Architectural Glass & Aluminium Solutions</title>
+  <style>
+    :root {
+      --ink: #101820;
+      --ink-soft: #1b2933;
+      --gold: #c8a66a;
+      --gold-light: #e4cfaa;
+      --paper: #f5f4f0;
+      --white: #fff;
+      --muted: #aeb8bf;
+      --line: rgba(255,255,255,.13);
+      --shadow: 0 22px 60px rgba(16,24,32,.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: #0a1117; color: #d9e0e4; font-size: 12px; letter-spacing: .04em; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; }
+    .topbar span:last-child { color: var(--gold-light); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(16,24,32,.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--white); }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark { width: 42px; height: 42px; border: 1px solid var(--gold); color: var(--gold-light); display: grid; place-items: center; font-family: Georgia, serif; font-size: 23px; }
+    .brand-name { font-family: Georgia, serif; font-size: 21px; line-height: 1.1; letter-spacing: .06em; }
+    .brand-sub { display: block; margin-top: 5px; color: #aeb8bf; font: 9px Arial, sans-serif; letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13px; color: #e4e9ec; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 19px; background: var(--gold); color: #111820; font-weight: 700; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; border: 1px solid var(--gold); transition: .2s; }
+    .nav-cta:hover, .btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); color: white; padding: 9px 12px; font-size: 20px; }
+    .hero { min-height: 650px; display: flex; align-items: center; color: white; position: relative; overflow: hidden; background:
+      linear-gradient(90deg, rgba(8,16,23,.94) 0%, rgba(8,16,23,.78) 48%, rgba(8,16,23,.25) 100%),
+      url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat; }
+    .hero:after { content: ""; position: absolute; inset: auto 0 0; height: 120px; background: linear-gradient(transparent, rgba(8,16,23,.45)); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; padding: 95px 0 115px; }
+    .eyebrow { color: var(--gold-light); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    h1 { font: 500 clamp(42px, 6vw, 76px)/1.08 Georgia, 'Times New Roman', serif; margin: 24px 0; letter-spacing: -.025em; }
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p { color: #d3dce1; max-width: 570px; font-size: 16px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; padding: 13px 19px; border: 1px solid rgba(255,255,255,.55); color: white; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .hero-note { margin-top: 56px; display: flex; gap: 30px; color: #d2d9dd; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-note strong { color: white; display: block; font: 22px Georgia, serif; letter-spacing: 0; margin-bottom: 2px; }
+    .section { padding: 92px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-kicker { color: #9a7844; text-transform: uppercase; font-weight: 700; font-size: 11px; letter-spacing: .2em; }
+    h2 { font: 500 clamp(32px, 4vw, 48px)/1.15 Georgia, serif; margin-top: 12px; letter-spacing: -.02em; }
+    .section-head p { max-width: 440px; color: #66717a; font-size: 14px; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { background: white; min-height: 250px; padding: 28px; border: 1px solid #e7e5df; position: relative; overflow: hidden; transition: .25s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d5c19d; }
+    .service-number { color: #b18e58; font: 15px Georgia, serif; }
+    .service-icon { width: 46px; height: 46px; border: 1px solid #e4d7c1; color: #9b7844; display: grid; place-items: center; font-size: 21px; margin: 22px 0 18px; }
+    .service-card h3 { font: 22px Georgia, serif; margin-bottom: 9px; }
+    .service-card p { color: #68737b; font-size: 13px; }
+    .service-card a { display: inline-block; margin-top: 18px; color: #8c6b3b; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .about { background: var(--ink); color: white; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-image { min-height: 470px; background: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85') center/cover; position: relative; }
+    .about-image:after { content: "NOOR GLASS ART"; position: absolute; bottom: 22px; left: 22px; background: var(--gold); color: var(--ink); padding: 12px 17px; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+    .about-copy p { color: #bac4ca; margin: 22px 0; font-size: 14px; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 28px 0 32px; }
+    .checks span { color: #e8ecee; font-size: 13px; }
+    .checks span:before { content: "✓"; color: var(--gold); margin-right: 9px; }
+    .projects { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+    .project { min-height: 300px; position: relative; overflow: hidden; background: #c6cbd0; }
+    .project img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; transition: transform .5s; }
+    .project:hover img { transform: scale(1.05); }
+    .project-label { position: absolute; inset: auto 0 0; padding: 45px 20px 18px; color: white; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+    .project-label strong { display: block; font: 21px Georgia, serif; }
+    .project-label span { font-size: 10px; color: #e0d3bd; letter-spacing: .12em; text-transform: uppercase; }
+    .cta-band { background: #e9e4da; padding: 58px 0; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .cta-inner h2 { max-width: 620px; }
+    .cta-inner p { color: #69747b; margin-top: 9px; font-size: 14px; }
+    .contact { background: #fff; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; }
+    .contact-info p { color: #6b767d; margin: 18px 0 28px; font-size: 14px; }
+    .contact-item { margin: 18px 0; }
+    .contact-item small { display: block; color: #9b7844; text-transform: uppercase; letter-spacing: .15em; font-size: 10px; font-weight: 700; }
+    .contact-item strong { display: block; margin-top: 4px; font-size: 15px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: var(--paper); padding: 28px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1/-1; }
+    label { font-size: 11px; color: #59656d; font-weight: 700; letter-spacing: .05em; }
+    input, select, textarea { width: 100%; border: 1px solid #dcdedc; background: white; padding: 13px 12px; font: 13px Arial, sans-serif; color: var(--ink); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 105px; resize: vertical; }
+    form button { grid-column: 1/-1; cursor: pointer; justify-self: start; }
+    footer { background: #0a1117; color: white; padding: 48px 0 22px; }
+    .footer-top { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 35px; border-bottom: 1px solid var(--line); }
+    .footer-top p { color: #aeb8bf; max-width: 370px; font-size: 13px; margin-top: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; color: #d3dadd; font-size: 12px; }
+    .copyright { display: flex; justify-content: space-between; gap: 15px; padding-top: 20px; color: #85919a; font-size: 11px; }
+    .whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #20b86a; color: white; display: grid; place-items: center; font-size: 25px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; background: #101820; padding: 22px; flex-direction: column; align-items: flex-start; border-top: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .hero { min-height: 600px; background-position: 58% center; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .about-image { min-height: 350px; }
+      .projects { grid-template-columns: 1fr 1fr; }
+      .project:first-child { grid-column: 1/-1; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1160px); }
+      .topbar-inner { font-size: 10px; }
+      .topbar-inner span:last-child { display: none; }
+      .brand-name { font-size: 18px; }
+      .hero { min-height: 620px; }
+      .hero-content { padding: 75px 0 95px; }
+      .hero p { font-size: 14px; }
+      .hero-note { gap: 18px; margin-top: 42px; }
+      .hero-note strong { font-size: 19px; }
+      .section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 18px; }
+      .services { grid-template-columns: 1fr; }
+      .service-card { min-height: 220px; }
+      .projects { grid-template-columns: 1fr; }
+      .project:first-child { grid-column: auto; }
+      .project, .project img { min-height: 260px; }
+      .cta-inner, .footer-top, .copyright { flex-direction: column; align-items: flex-start; }
+      form { grid-template-columns: 1fr; padding: 20px; }
+      .field.full { grid-column: auto; }
+      form button { grid-column: auto; width: 100%; }
+      .checks { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>ARCHITECTURAL GLASS & ALUMINIUM SOLUTIONS</span>
+      <span>KOLKATA, WEST BENGAL</span>
+    </div>
+  </div>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#home" aria-label="Noor Glass Art home">
+        <span class="brand-mark">N</span>
+        <span><span class="brand-name">NOOR GLASS ART</span><span class="brand-sub">GLASS • ALUMINIUM • FACADE</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Get a Quote</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Crafting modern spaces</div>
+          <h1>Glass that shapes<br><em>the future.</em></h1>
+          <p>Architectural glass, aluminium and facade solutions for homes, offices and commercial spaces in Kolkata and beyond.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Request a Quote&nbsp; ↗</a>
+            <a class="btn-outline" href="#services">Explore Our Services</a>
+          </div>
+          <div class="hero-note">
+            <div><strong>01</strong>Glass solutions</div>
+            <div><strong>02</strong>Aluminium Slim Profile Glass Work</div>
+            <div><strong>03</strong>Facade systems</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">What we do</div><h2>Solutions built around<br>your vision.</h2></div>
+          <p>From individual glass installations to modern building exteriors, explore the services offered by Noor Glass Art.</p>
+        </div>
+        <div class="services">
+          <article class="service-card"><span class="service-number">01 / SERVICE</span><div class="service-icon">◇</div><h3>Architectural Glass</h3><p>Glass solutions selected for contemporary residential and commercial spaces.</p><a href="#contact">Enquire now ↗</a></article>
+          <article class="service-card"><span class="service-number">02 / SERVICE</span><div class="service-icon">▦</div><h3>Aluminium Slim Profile Glass Works</h3><p>Aluminium framing, doors, windows and related fabrication solutions.</p><a href="#contact">Enquire now ↗</a></article>
+          <article class="service-card"><span class="service-number">03 / SERVICE</span><div class="service-icon">▱</div><h3>Toughened Glass</h3><p>Supply and installation options for suitable toughened-glass applications.</p><a href="#contact">Enquire now ↗</a></article>
+          <article class="service-card"><span class="service-number">04 / SERVICE</span><div class="service-icon">▤</div><h3>Glass Facade</h3><p>Exterior glass facade solutions that give buildings a clean, modern look.</p><a href="#contact">Enquire now ↗</a></article>
+          <article class="service-card"><span class="service-number">05 / SERVICE</span><div class="service-icon">⌗</div><h3>Structural Glazing</h3><p>Modern glazing systems planned to suit project design and technical requirements.</p><a href="#contact">Enquire now ↗</a></article>
+          <article class="service-card"><span class="service-number">06 / SERVICE</span><div class="service-icon">▧</div><h3>ACP Cladding & Installation</h3><p>ACP cladding, glass fitting and installation for selected building projects.</p><a href="#contact">Enquire now ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Modern office interior"></div>
+        <div class="about-copy">
+          <div class="section-kicker">About Noor Glass Art</div>
+          <h2>Thoughtful details.<br><span style="color:var(--gold-light)">Stronger spaces.</span></h2>
+          <p>Noor Glass Art is a Kolkata-based glass and aluminium business focused on helping customers bring their building and interior ideas to life. We aim to deliver dependable workmanship, clear communication and solutions suited to each project.</p>
+          <div class="checks"><span>Glass work</span><span>Aluminium work</span><span>Facade solutions</span><span>Fitting & installation</span></div>
+          <a class="btn" href="#contact">Discuss your project&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">Project inspiration</div><h2>Ideas for modern<br>architecture.</h2></div>
+          <p>Replace these sample images with photographs of your own completed work before publishing the website.</p>
+        </div>
+        <div class="projects">
+          <article class="project"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="Modern glass office tower"><div class="project-label"><strong>Commercial Facades</strong><span>Glass exterior inspiration</span></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Modern office interior"><div class="project-label"><strong>Office Spaces</strong><span>Interior inspiration</span></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Modern building glass windows"><div class="project-label"><strong>Modern Glazing</strong><span>Architectural inspiration</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div><div class="section-kicker">Have a project in mind?</div><h2>Let's build something<br>beautiful together.</h2><p>Share your requirements and ask Noor Glass Art for a project quotation.</p></div>
+        <a class="btn" href="#contact">Start an Enquiry&nbsp; ↗</a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="section-kicker">Get in touch</div><h2>Tell us about<br>your project.</h2>
+          <p>For product enquiries, glass and aluminium work, or project quotations, send us your details. We will be happy to discuss your requirements.</p>
+          <div class="contact-item"><small>Location</small><strong>1A/1, K.M. Lane, Kolkata - 700037, West Bengal, India</strong></div>
+          <div class="contact-item"><small>Phone / WhatsApp</small><strong>9831965188,8858770864</strong></div>
+          <div class="contact-item"><small>Email</small><strong>noorglassart.kolkata@gmail.com</strong></div>
+        </div>
+        <form id="quoteForm">
+          <div class="field"><label for="name">YOUR NAME *</label><input id="name" name="name" placeholder="Enter your name" required></div>
+          <div class="field"><label for="phone">PHONE NUMBER *</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required></div>
+          <div class="field"><label for="service">SERVICE REQUIRED</label><select id="service" name="service"><option>Glass work</option><option>Aluminium work</option><option>Toughened glass</option><option>ACP cladding</option><option>Glass fitting and installation</option><option>Structural glazing</option><option>Glass facade</option><option>Other</option></select></div>
+          <div class="field"><label for="projectType">PROJECT TYPE</label><select id="projectType" name="projectType"><option>Home / Residential</option><option>Office / Commercial</option><option>Building / Facade</option><option>Other</option></select></div>
+          <div class="field full"><label for="message">PROJECT DETAILS</label><textarea id="message" name="message" placeholder="Tell us about your requirement, approximate size and location..."></textarea></div>
+          <button class="btn" type="submit">Send Enquiry via WhatsApp&nbsp; ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div><a class="brand" href="#home"><span class="brand-mark">N</span><span><span class="brand-name">NOOR GLASS ART</span><span class="brand-sub">GLASS • ALUMINIUM • FACADE</span></span></a><p>Architectural glass and aluminium solutions in Kolkata, West Bengal.</p></div>
+        <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Noor Glass Art. All rights reserved.</span><span>Designed for modern spaces.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" id="whatsappLink" href="#contact" aria-label="Contact Noor Glass Art on WhatsApp" title="WhatsApp">✆</a>
+
+  <script>
+    // TODO: Replace this with Noor Glass Art's WhatsApp number, including country code.
+    // Example format: 919876543210 (no +, spaces or dashes).
+    const WHATSAPP_NUMBER = "919831965188";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendToWhatsApp(text) {
+      if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+        alert("Please add Noor Glass Art's WhatsApp number in the website code first.");
+        return;
+      }
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+    }
+    document.getElementById("whatsappLink").addEventListener("click", event => {
+      event.preventDefault();
+      sendToWhatsApp("Hello Noor Glass Art, I would like to enquire about your services.");
+    });
+    document.getElementById("quoteForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message = [
+        "Hello Noor Glass Art, I want a quotation.",
+        "Name: " + data.get("name"),
+        "Phone: " + data.get("phone"),
+        "Service: " + data.get("service"),
+        "Project type: " + data.get("projectType"),
+        "Details: " + (data.get("message") || "Not provided")
+      ].join("\n");
+      sendToWhatsApp(message);
+    });
+  </script>
+</body>
+</html>
